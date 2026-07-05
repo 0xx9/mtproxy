@@ -1,0 +1,11 @@
+services:
+  mtproxy:
+    image: telegrammessenger/proxy:latest
+    container_name: tg-mtproto
+    restart: unless-stopped
+    ports:
+      - "${PORT:-443}:443"
+    environment:
+      SECRET: "${SECRET}"
+      TAG: "${TAG:-}"
+      WORKERS: "${WORKERS:-1}"
